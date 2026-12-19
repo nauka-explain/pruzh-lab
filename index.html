@@ -1,9 +1,12 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ОГЭ Физика — Лабораторная работа №4</title>
-<link rel="stylesheet" href="css/style.css"></head>
-<body>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лабораторная ОГЭ: пружины</title>
+<link rel="icon" type="image/png" href="https://github.com/nauka-explain.png?size=64">
+<link rel="apple-touch-icon" href="https://github.com/nauka-explain.png?size=180">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<link rel="stylesheet" href="style.css">
+</head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <linearGradient id="chr" x1="0" x2="1"><stop offset="0" stop-color="#7f8b95"/><stop offset=".3" stop-color="#f7fafc"/><stop offset=".6" stop-color="#b9c3cb"/><stop offset="1" stop-color="#76828c"/></linearGradient>
 <linearGradient id="gray" x1="0" x2="1"><stop offset="0" stop-color="#8e949a"/><stop offset=".4" stop-color="#c3c8cc"/><stop offset="1" stop-color="#8a9096"/></linearGradient>
@@ -11,25 +14,67 @@
 <linearGradient id="wood" x1="0" x2="1"><stop offset="0" stop-color="#d9b27c"/><stop offset=".5" stop-color="#f0d6ab"/><stop offset="1" stop-color="#cfa56c"/></linearGradient>
 <linearGradient id="plate" x1="0" x2="1"><stop offset="0" stop-color="#eef1f3"/><stop offset="1" stop-color="#cfd6db"/></linearGradient>
 <linearGradient id="rod" x1="0" x2="1"><stop offset="0" stop-color="#5b656e"/><stop offset=".4" stop-color="#d8dfe4"/><stop offset="1" stop-color="#4f5962"/></linearGradient>
-<filter id="sh" x="-30%" y="-10%" width="170%" height="130%"><feDropShadow dx="3" dy="4" stdDeviation="3" flood-color="#14202c" flood-opacity=".28"/></filter>
+<filter id="slot" x="-40%" y="-15%" width="180%" height="130%"><feMorphology in="SourceAlpha" operator="dilate" radius="2" result="d"/><feFlood flood-color="#454545"/><feComposite in2="d" operator="in" result="edge"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 .02 0 0 0 0 .02 0 0 0 0 .02 0 0 0 14 0" result="sil"/><feMerge><feMergeNode in="edge"/><feMergeNode in="sil"/></feMerge></filter>
+<filter id="shl" x="-200%" y="-60%" width="500%" height="230%"><feDropShadow dx="4" dy="11" stdDeviation="8" flood-color="#14202c" flood-opacity=".2"/></filter>
+<filter id="sh" x="-120%" y="-40%" width="340%" height="190%"><feDropShadow dx="2.5" dy="3.5" stdDeviation="4.5" flood-color="#14202c" flood-opacity=".15"/></filter>
 </defs></svg>
-<header><div><h1 id="lt"></h1>
-<p id="li"></p></div></header>
+<header><div class="hl"><h1 id="ttl"></h1><button class="pill tb" id="var" data-tip="Выбрать вариант работы">Вариант 1 ▾</button></div>
+<div class="tools"><button class="ib tb" id="undo" data-tip="Отменить (Ctrl+Z)">↶</button>
+<button class="ib tb" id="redo" data-tip="Повторить (Ctrl+Y)">↷</button>
+<button class="ib tb" id="rst" data-tip="Начать заново (Alt+R)">⟲</button>
+<button class="ib tb" id="snd" data-tip="Звук (Alt+M)"></button>
+<button class="ib tb" id="hp" data-tip="Справка по управлению">?</button>
+<button class="ib tb" id="hnt" data-tip="Подсказка (Alt+H)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg></button>
+<button class="ib tb" id="vid" data-tip="Видео"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 9.5l4 2.5-4 2.5z" fill="#fff"/></svg></button>
+<button class="ib tb" id="exp" data-tip="Экспорт результата"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></button>
+<button class="ib tb" id="thm" data-tip="Тема"></button>
+</div>
+</header>
+<div id="shell">
+<nav id="nav" class="card"><div id="navin"><div class="list" id="labs"></div><div id="case"><div id="tray"></div></div><div class="fl"><div id="fh"></div><div id="hintbox" hidden></div></div></div></nav>
+<div id="col">
 <main>
-<aside id="kit"><h2>Лабораторные работы</h2><div id="labs"></div><div id="labname"></div><h2>Комплект №2</h2><div id="tray"></div><p class="hint">Берите предмет за любое место. Вешайте на крючки штатива или ставьте на рейку. Чтобы убрать — отпустите над ящиком.</p></aside>
-<section id="bench"><svg id="ws" viewBox="0 0 800 900" preserveAspectRatio="xMidYMid meet"></svg>
-<div id="tools">
-<button id="undo" data-tip="Отменить · Ctrl+Z" aria-label="Отменить"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
-<button id="redo" data-tip="Повторить · Ctrl+Y" aria-label="Повторить"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
-<button id="restart" data-tip="Начать заново · R" aria-label="Начать заново"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button><i></i>
-<button id="zout" data-tip="Отдалить · −" aria-label="Отдалить"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11h6"/></svg></button><span id="zv">100%</span>
-<button id="zin" data-tip="Приблизить · + или колесо" aria-label="Приблизить"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11h6M11 8v6"/></svg></button>
-<button id="zfit" data-tip="Сбросить масштаб · 0" aria-label="Сбросить масштаб"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><i></i>
-<button id="snd" data-tip="Звук · M" aria-label="Звук"><span class="on"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></span><span class="off"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="m16 9 5 6M21 9l-5 6"/></svg></span></button></div><div id="msg"></div></section>
-<aside id="form"><h2>Бланк ответов №2</h2>
-<form id="answer" onsubmit="return false"></form></aside>
+<section id="c1">
+<div id="stagewrap"><div id="bench"><svg id="ws" viewBox="20 12 730 770" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Лабораторный стол со штативом"></svg></div></div>
+
+</section>
+<aside id="rz">
+<div class="card" id="ctask"><h2>Задание<button class="ib sm" id="tcol" aria-label="Свернуть задание"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button></h2><div id="tbody"><div class="tin"><div class="small"><span id="tt"></span><div class="hint ln" id="te"></div><div class="ln" id="tb"></div></div></div></div></div>
+<div class="card" id="cloupe"><h2 id="lt">Лупа: шкала динамометра</h2><div id="lp"></div></div>
+<div class="card" id="cmeas"><h2>Измерения</h2>
+<div id="dr"></div>
+<button class="pri" id="chk" style="width:100%;margin-top:8px">Проверить</button>
+<div id="res"></div></div>
+</aside>
 </main>
-<footer>Разработано специально для частной библиотеки <a href="https://t.me/nauka_explain" target="_blank" rel="noopener">Поясни за науку</a></footer>
-<svg id="fly" style="position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:50"></svg>
-<script src="js/equipment.js"></script><script src="js/simulator.js"></script><script src="js/labs.js"></script>
+<footer>
+<div>Разработано специально для частной библиотеки</div>
+<div><a class="big" href="https://t.me/nauka_explain" target="_blank" rel="noopener">Поясни за науку</a></div>
+<div>При использовании инструмента вы соглашаетесь с <a href="#" id="tos"><em>правилами пользования</em></a></div>
+</footer>
+</div>
+</div>
+<div id="help" hidden><div class="card"><h2>Управление</h2>
+<div class="small hcols" id="helpbody"><div class="hcol"><b>Предметы</b><div class="ln">Перетаскивание — левая кнопка мыши или палец</div><div class="ln">Брать предмет можно за любое место</div><div class="ln">Вешайте пружины, динамометры и грузы на крючки штатива</div><div class="ln">Снять можно только нижний предмет</div><div class="ln">Чтобы убрать предмет, отпустите его над кейсом</div><div class="ln">Потяните вниз свободное кольцо динамометра или груза на пружине, не отпуская кнопку: пружина растянется</div><div class="ln">Брусок и грузы ставятся на рейку</div><div class="ln">Динамометр цепляют к бруску и тянут за кольцо влево: чем дальше курсор, тем ближе сила к силе трения</div><div class="ln">Кнопки поворота линейки и переворота рейки (А ↔ Б) появляются при наведении курсора</div><div class="ln">Правая кнопка мыши открывает меню предмета: разместить, повернуть, убрать, снять</div></div><div class="hcol"><b>Рабочая область</b><div class="ln">Колесо мыши — приблизить и отдалить</div><div class="ln">Перетаскивание пустого места — сдвиг</div><div class="ln">Двойной щелчок по пустому месту стола — вернуть весь стол</div><div class="ln">Область «Лупа» крупно показывает шкалы динамометров</div><b class="ln" style="display:block;margin-top:10px">Горячие клавиши</b><div class="ln"><kbd>Ctrl</kbd> + <kbd>Z</kbd> — отменить</div><div class="ln"><kbd>Ctrl</kbd> + <kbd>Y</kbd> или <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd> — повторить</div><div class="ln"><kbd>Alt</kbd> + <kbd>R</kbd> — начать заново</div><div class="ln"><kbd>Alt</kbd> + <kbd>H</kbd> — подсказка</div><div class="ln"><kbd>Alt</kbd> + <kbd>M</kbd> — включить и выключить звук</div><div class="ln"><kbd>Esc</kbd> — закрыть окно или меню</div></div></div>
+<button class="pri" id="hx" style="margin-top:14px">Понятно</button></div></div><div id="varm" hidden><div class="vwrap"><div class="vrow"><div class="card vpick"><h2 id="vt">Выбор исследуемого тела</h2><div class="small" id="vs"></div><div id="vc"></div></div><div class="card vhelp"><h2>Управление</h2><div class="small" id="vh"></div></div></div><div class="vnote">Позже вариант можно сменить кнопкой «Вариант» в шапке<br>Справку по управлению можно прочитать по нажатию на знак вопроса</div></div></div>
+<div id="tosm" hidden><div class="card"><h2>Правила пользования</h2>
+<div class="small tos">
+<b>Назначение</b><p>Инструмент представляет собой учебный симулятор лабораторных работ ОГЭ по физике. Результаты в нём получены на математической модели и не заменяют реальный эксперимент.</p>
+<b>Правила использования</b><p>Инструмент можно использовать бесплатно для личного учебного применения и на занятиях. Запрещается копировать и распространять код, графику, звуки и тексты инструмента, а также выдавать их за собственные, использовать инструмент в коммерческих целях, автоматически собирать его содержимое и применять его способами, нарушающими закон.</p>
+<b>Защита авторских прав</b><p>Код, графическое оформление, анимации, звуковые эффекты и интерфейс инструмента являются объектами авторского права и принадлежат правообладателю: частной библиотеке «Поясни за науку». Любое использование за пределами личного учебного применения допускается только с письменного разрешения правообладателя. Формулировки заданий воспроизводятся в учебных целях, права на исходные материалы принадлежат их правообладателям.</p>
+<b>Обработка данных</b><p>Инструмент работает в вашем браузере. Введённые значения, положение предметов и результаты проверки не передаются на сервер и не сохраняются. Локально в браузере запоминаются только настройка звука и выбранная тема. Персональные данные инструмент не собирает. Внешних обращений два: загрузка значка страницы с GitHub и встроенные плееры YouTube или VK Видео, которые загружаются только после открытия окна «Видео».</p>
+<b>Отказ от обязательств</b><p>Инструмент предоставляется «как есть», без гарантий точности, бесперебойной работы и полного соответствия реальному экзамену. Правообладатель не несёт ответственности за результаты экзаменов, возможный ущерб и последствия использования инструмента. Правила могут быть изменены без предварительного уведомления.</p>
+<p><em>По всем вопросам ищите информацию в телеграм-канале <a href="https://t.me/nauka_explain" target="_blank" rel="noopener">Поясни за науку</a></em></p>
+</div><button class="pri" id="tx" style="margin-top:12px">Понятно-понятно</button></div></div>
+
+<div id="exm" hidden><div class="card exw"><div class="exbar"><div class="exname"><label for="exn">Введите имя и первую букву фамилии, например: Василий П.</label><input id="exn" placeholder="Имя Ф." autocomplete="off" maxlength="40"></div><div class="exbtns"><button class="ib tb" id="exth" data-tip="Тема картинки"></button><button class="pri" id="excopy" disabled>Копировать в буфер</button><button class="pri" id="exdl" disabled>Скачать картинку</button><button class="ib sm tb" id="exx" data-tip="Закрыть">✕</button></div></div><div class="exview"><canvas id="exc"></canvas></div></div></div>
+<div id="rsm" hidden><div class="card rsw"><h2>Результат не сохранён</h2><div class="small" id="rst2">Вы уже проверили работу
+Прежде чем начинать заново, сохраните результат картинкой</div><div class="rsb"><button class="pri" id="rsv">Сохранить результат</button><button id="rsg">Всё равно начать заново</button><button id="rsc">Отмена</button></div></div></div>
+<div id="vidm" hidden><div class="card vdw"><div class="vdh"><h2>Видео</h2><div class="vtabs"><button type="button" class="vtab on" data-s="yt">YouTube</button><button type="button" class="vtab" data-s="vk">VK Видео</button></div><button class="ib sm tb" id="vidx" data-tip="Закрыть">✕</button></div>
+<div class="vcols"><div class="vcol"><div class="vcap">Реальное оборудование</div><div class="vframe"><iframe id="vp1" title="Реальное оборудование" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" allowfullscreen frameborder="0"></iframe></div></div>
+<div class="vcol"><div class="vcap">Симулятор</div><div class="vframe"><iframe id="vp2" title="Симулятор" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" allowfullscreen frameborder="0"></iframe></div><div class="vtc" id="vtc"></div></div></div></div></div>
+<div id="cm" hidden></div>
+<div id="tip" hidden></div>
+<svg id="fly" style="position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:20"></svg>
+<script src="js/equipment.js"></script><script src="js/text.js"></script><script src="js/simulator.js"></script><script src="js/export.js"></script><script src="js/videos.js"></script><script src="js/labs.js"></script><script src="js/debug.js"></script>
 </body></html>
